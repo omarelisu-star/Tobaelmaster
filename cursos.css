@@ -1,0 +1,247 @@
+/* ============================================
+   Töbá — cursos.css
+   Estilos para páginas de curso (curso-guna-*.html)
+   y páginas de lección (leccion-*.html)
+   ============================================ */
+
+:root{
+  --cream: #f5f0e0; --cream-deep: #ece2c6; --ink: #211a14; --ink-soft: #5b5246;
+  --brick: #991919; --brick-deep: #6b1010; --brick-bright: #c22424; --gold: #c9a449; --green: #2d6a4f;
+  --white: #fffdf8; --line: rgba(33,26,20,0.12);
+  --display: 'Fraunces', serif; --body: 'Inter', sans-serif; --container: 1240px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family: var(--body); background: var(--cream); color: var(--ink); line-height:1.5;}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+ul{list-style:none;}
+h1,h2,h3,h4{font-family:var(--display); font-weight:600; letter-spacing:-0.01em; color:var(--ink);}
+
+.wrap{max-width:var(--container); margin:0 auto; padding:0 32px;}
+
+.diamond{width:8px; height:8px; background:var(--gold); transform:rotate(45deg); display:inline-block; flex-shrink:0;}
+
+/* ===== Header simple ===== */
+.simple-nav{
+  position:sticky; top:0; z-index:100;
+  background:rgba(245,240,224,0.94); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.simple-nav nav{
+  max-width:var(--container); margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 32px;
+}
+.simple-nav .logo{
+  font-family:var(--display); font-weight:700; font-size:1.25rem; color:var(--brick);
+}
+.simple-nav .breadcrumb{
+  font-size:.88rem; font-weight:600; color:var(--ink-soft);
+  transition:color .2s;
+}
+.simple-nav .breadcrumb:hover{ color:var(--brick); }
+
+/* ===== Layout general de página ===== */
+.page{ padding:44px 0 80px; }
+
+/* ===== Cabecera de curso ===== */
+.course-head{
+  display:grid; grid-template-columns:1.7fr 1fr; gap:40px;
+  align-items:start; margin-bottom:46px;
+}
+.badge-row{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+.pill{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:.78rem; font-weight:700; letter-spacing:.02em;
+  padding:6px 14px; border-radius:20px;
+  background:var(--white); color:var(--ink-soft); border:1px solid var(--line);
+}
+.pill.lv-principiante{ background:#e3f0e9; color:var(--green); border-color:transparent; }
+.pill.lv-intermedio{ background:#fcefdb; color:#a3681a; border-color:transparent; }
+.pill.lv-avanzado{ background:#fbe4e4; color:var(--brick); border-color:transparent; }
+.pill.lv-modulo{ background:var(--brick); color:var(--white); border-color:transparent; }
+
+.course-head h1{ font-size:clamp(1.9rem, 3vw, 2.5rem); margin-bottom:14px; }
+.course-head .desc{ color:var(--ink-soft); font-size:1rem; max-width:56ch; margin-bottom:26px; }
+
+.progress-line{
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:.82rem; font-weight:700; color:var(--ink-soft); margin-bottom:8px;
+}
+.progress-line span:last-child{ color:var(--brick); }
+.progress-track{
+  height:8px; background:var(--cream-deep); border-radius:6px; overflow:hidden;
+}
+.progress-fill{ height:100%; background:var(--brick); border-radius:6px; transition:width .3s; }
+
+/* ===== Tarjeta lateral del curso ===== */
+.sidebar-card{
+  background:var(--white); border-radius:18px; overflow:hidden;
+  border:1px solid var(--line);
+  box-shadow:0 26px 50px -22px rgba(33,26,20,0.22);
+}
+.sidebar-card img{ width:100%; height:170px; object-fit:cover; }
+.sidebar-body{ padding:22px; display:flex; flex-direction:column; gap:14px; }
+.sidebar-row{
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:.9rem; padding-bottom:12px; border-bottom:1px solid var(--line);
+}
+.sidebar-row:last-of-type{ border-bottom:none; padding-bottom:0; }
+.sidebar-row .label{ color:var(--ink-soft); font-weight:600; }
+.sidebar-row .value{ font-weight:700; color:var(--ink); }
+.sidebar-price{ font-family:var(--display); font-size:1.6rem; font-weight:700; color:var(--brick); }
+
+.btn-primary{
+  display:block; text-align:center;
+  background:var(--brick); color:var(--white);
+  padding:14px 20px; border-radius:12px;
+  font-weight:700; font-size:.95rem;
+  box-shadow:0 10px 24px -8px rgba(153,25,25,0.45);
+  transition:transform .2s, box-shadow .2s, background .2s;
+  border:none; cursor:pointer;
+}
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -8px rgba(153,25,25,0.5); }
+
+/* ===== Contenido del curso ===== */
+.section-title-sm{
+  font-size:1.35rem; margin-bottom:20px; padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+
+.module{
+  background:var(--white); border:1px solid var(--line); border-radius:14px;
+  margin-bottom:18px; overflow:hidden;
+}
+.module-head{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 22px; background:var(--cream-deep);
+}
+.module-head h4{ font-size:1.02rem; margin-bottom:4px; }
+.module-meta{ font-size:.8rem; color:var(--ink-soft); font-weight:600; }
+.module-complete{
+  font-size:.78rem; font-weight:700; color:var(--ink-soft);
+  background:var(--white); border:1px solid var(--line);
+  padding:6px 12px; border-radius:16px; white-space:nowrap;
+}
+
+.lesson-row{
+  display:flex; align-items:center; gap:16px;
+  padding:16px 22px; border-top:1px solid var(--line);
+  transition:background .2s;
+}
+.lesson-row:hover{ background:var(--cream); }
+.lesson-ico{
+  width:36px; height:36px; flex-shrink:0; border-radius:50%;
+  background:var(--cream-deep); color:var(--brick);
+  display:flex; align-items:center; justify-content:center; font-size:.95rem;
+}
+.lesson-info{ flex:1; }
+.lname{ font-weight:700; font-size:.94rem; margin-bottom:3px; }
+.ltype{ font-size:.78rem; color:var(--ink-soft); }
+.lesson-go{
+  font-size:.85rem; font-weight:700; color:var(--brick); flex-shrink:0;
+}
+
+/* ===== Sobre este curso ===== */
+.about-box{
+  background:var(--white); border:1px solid var(--line); border-radius:16px;
+  padding:30px 32px; margin-top:36px;
+}
+.about-box h3{ font-size:1.25rem; margin-bottom:14px; }
+.about-box p{ color:var(--ink-soft); margin-bottom:16px; }
+.about-box ul{ display:flex; flex-direction:column; gap:10px; }
+.about-box li{ display:flex; align-items:center; gap:10px; font-size:.94rem; color:var(--ink); }
+
+/* ===== Encabezado de lección ===== */
+.lesson-title{ font-size:clamp(1.7rem, 3vw, 2.2rem); margin:18px 0 6px; }
+.lesson-sub{ color:var(--ink-soft); font-size:.95rem; margin-bottom:32px; }
+
+/* ===== Cajas de contenido ===== */
+.info-box{
+  background:var(--white); border:1px solid var(--line); border-radius:16px;
+  padding:26px 28px; margin-bottom:22px;
+}
+.info-box h4{ font-size:1.05rem; margin-bottom:12px; }
+.info-box p{ color:var(--ink-soft); font-size:.96rem; }
+.info-box.tint{ background:#fbf3e0; border-color:rgba(201,164,73,0.35); }
+.info-box.tint h4{ color:var(--brick-deep); }
+
+/* ===== Vocabulario ===== */
+.vocab-grid{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(190px,1fr));
+  gap:14px; margin-bottom:6px;
+}
+.vocab-card{
+  background:var(--cream); border:1px solid var(--line); border-radius:12px;
+  padding:16px;
+}
+.vocab-card .row{
+  display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;
+}
+.lbl{
+  font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-soft); margin-top:10px; display:block;
+}
+.speaker{
+  cursor:pointer; font-size:.95rem; opacity:.75; transition:opacity .2s, transform .2s;
+}
+.speaker:hover{ opacity:1; transform:scale(1.1); }
+.es-word{ font-size:1rem; font-weight:700; color:var(--ink); }
+.gn-word{ font-family:var(--display); font-size:1.15rem; font-weight:600; color:var(--brick); }
+.ph{ font-size:.8rem; color:var(--ink-soft); font-style:italic; }
+.ejemplo-lbl{
+  font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-soft); margin-top:10px;
+}
+.ejemplo-txt{ font-size:.88rem; color:var(--ink); }
+
+/* ===== Gramática ===== */
+.grammar-list{ margin-top:12px; display:flex; flex-direction:column; gap:8px; }
+.grammar-list li{ font-size:.92rem; color:var(--ink-soft); }
+.grammar-list b{ color:var(--ink); }
+
+/* ===== Diálogos ===== */
+.dialogue-row{
+  display:grid; grid-template-columns:auto 1fr 1fr auto; gap:16px; align-items:center;
+  padding:16px 0; border-top:1px solid var(--line);
+}
+.dialogue-row:first-of-type{ border-top:none; }
+.dialogue-who{
+  font-size:.82rem; font-weight:800; color:var(--white); background:var(--brick);
+  padding:6px 12px; border-radius:16px; text-align:center;
+}
+.dialogue-es-txt{ font-size:.94rem; color:var(--ink); }
+.dialogue-gn-txt{ font-family:var(--display); font-size:1.02rem; font-weight:600; color:var(--brick); }
+.dialogue-ph{ font-size:.78rem; color:var(--ink-soft); font-style:italic; }
+
+/* ===== Navegación de lección ===== */
+.lesson-nav{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:36px; padding-top:24px; border-top:1px solid var(--line);
+}
+.lesson-nav .prev{
+  font-size:.9rem; font-weight:700; color:var(--ink-soft); transition:color .2s;
+}
+.lesson-nav .prev:hover{ color:var(--brick); }
+.lesson-nav .next{
+  background:var(--brick); color:var(--white);
+  padding:13px 26px; border-radius:30px; font-weight:700; font-size:.92rem;
+  box-shadow:0 10px 24px -8px rgba(153,25,25,0.4);
+  transition:transform .2s, box-shadow .2s;
+}
+.lesson-nav .next:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -8px rgba(153,25,25,0.45); }
+
+/* ===== Responsive ===== */
+@media (max-width: 860px){
+  .course-head{ grid-template-columns:1fr; }
+  .dialogue-row{ grid-template-columns:1fr; text-align:left; }
+  .dialogue-who{ width:fit-content; }
+}
+@media (max-width: 620px){
+  .simple-nav nav{ padding:14px 18px; }
+  .wrap{ padding:0 18px; }
+  .vocab-grid{ grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); }
+  .lesson-nav{ flex-direction:column; gap:16px; align-items:stretch; text-align:center; }
+}
